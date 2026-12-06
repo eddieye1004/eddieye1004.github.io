@@ -12,40 +12,55 @@
 <script>/* D3 缺失时显示可见提示，不让页面静默空白 */if(!window.d3){document.addEventListener('DOMContentLoaded',function(){var d=document.getElementById('libfail');if(d){d.style.display='block';}});}</script>
 <style>
   :root{
-    --ink:#1a2421; --muted:#3a443e; --paper:#c9bda9; --panel:#f4e6cd;
-    --line:#a99f8d; --line2:#857f74; --gem:#f5b81e; --seal:#a62c24;
-    --sup:#bf6a4a; --opp:#5d6a72; --neu:#a08b57; --irr:#d9d2bf;
+    --ink:#1a2421; --muted:#3a443e; --paper:#f6eedc; --panel:#fdf9ee;
+    --tint:#f2e7cc; --cream:#faf3e0;
+    --shell:#eceff1; --shell-line:#c9d1d8;
+    --line:#b5a98e; --line2:#8a8272; --gem:#f5b81e; --seal:#a62c24;
+    --sup:#aa6c40; --opp:#5f6f75; --neu:#a38e59; --irr:#e6dfcb;
     --serif:"Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
     --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.10 0 0 0 0 0.14 0 0 0 0 0.12 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E");
   }
   *{box-sizing:border-box}
   body{margin:0;color:var(--ink);
-    background-color:var(--paper);background-image:var(--grain);
+    background-color:var(--shell);
     font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;}
   .wrap{max-width:1240px;margin:0 auto;padding:32px 20px 56px}
   h1{font-family:var(--serif);font-size:28px;margin:0 0 10px;letter-spacing:.06em;
-    border-bottom:3px double var(--line2);padding-bottom:12px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cg fill='none' stroke='%231a2421' stroke-width='9' opacity='0.13'%3E%3Ccircle cx='360' cy='30' r='48'/%3E%3Ccircle cx='360' cy='30' r='76'/%3E%3Ccircle cx='360' cy='30' r='104'/%3E%3Ccircle cx='360' cy='30' r='132'/%3E%3Ccircle cx='360' cy='30' r='160'/%3E%3Ccircle cx='360' cy='30' r='188'/%3E%3Ccircle cx='360' cy='30' r='216'/%3E%3Ccircle cx='360' cy='30' r='244'/%3E%3Ccircle cx='360' cy='30' r='272'/%3E%3Ccircle cx='360' cy='30' r='300'/%3E%3Ccircle cx='360' cy='30' r='328'/%3E%3C/g%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right -20px top -70px;background-size:320px 320px}
+    border-bottom:3px double var(--line2);padding-bottom:12px}
   h1 .qname{font-size:20px;color:#2a342f}
+  /* 页眉档案标头（移植封面 v6.2 的档案头语法，代替原淡弧水印） */
+  .arch-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    font-family:"SF Mono","Cascadia Mono",Consolas,monospace;
+    font-size:11.5px;letter-spacing:.14em;color:#5e6259;
+    border-bottom:1px solid var(--shell-line);padding-bottom:8px;margin-bottom:16px}
+  .h1-seal{display:inline-block;vertical-align:6px;margin-left:12px;
+    background:var(--seal);color:#f5eee2;font-family:var(--serif);
+    font-size:12.5px;line-height:1.25;letter-spacing:.1em;text-align:center;
+    padding:4px 6px 5px;border-radius:3px;transform:rotate(-4deg)}
   .sub{color:var(--muted);font-size:14px;margin:0 0 4px;line-height:1.65}
-  .qtabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
-  .qtab{font-family:var(--serif);border:1px solid var(--line2);background:var(--panel);color:var(--ink);
-    border-radius:4px;padding:7px 14px;font-size:13.5px;cursor:pointer;line-height:1.35;
-    box-shadow:0 1px 2px rgba(26,36,33,.10)}
-  .qtab:hover{border-color:#857f74;background:#eee1c9}
-  .qtab.active{background:#1a2421;color:#f4e6cd;border-color:#1a2421;
-    box-shadow:inset 0 -3px 0 #a62c24,0 1px 2px rgba(26,36,33,.18)}
-  .qtab .n{opacity:.65;font-size:12px;margin-left:4px}
-  .notice{margin:14px 0 18px;padding:10px 14px 10px 16px;border:1px solid #a99f8d;
-    border-left:4px solid #a62c24;
-    background:#f7eedc;border-radius:3px;font-size:13px;line-height:1.65}
+  /* 卷宗索引条：单行横滚、细墨线下标，代替圆角胶囊（Neon 修法 2） */
+  .qtabs{display:flex;flex-wrap:nowrap;gap:2px;margin:16px 0 4px;overflow-x:auto;
+    border-top:1px solid var(--shell-line);border-bottom:1px solid var(--shell-line);
+    padding:0 2px;scrollbar-width:thin}
+  .qtab{flex:0 0 auto;border:none;background:transparent;color:#5b6572;
+    border-bottom:2px solid transparent;border-radius:0;
+    padding:9px 12px 7px;font-size:13px;cursor:pointer;line-height:1.35;white-space:nowrap}
+  .qtab:hover{color:var(--ink);background:rgba(26,36,33,.045)}
+  .qtab.active{background:transparent;color:var(--ink);font-weight:700;
+    border-bottom-color:var(--seal)}
+  .qtab .idx{font-family:"SF Mono","Cascadia Mono",Consolas,monospace;
+    font-size:11px;color:#8a94a3;margin-right:6px;letter-spacing:.06em}
+  .qtab.active .idx{color:var(--seal)}
+  .qtab .n{opacity:.6;font-size:12px;margin-left:4px}
+  /* notice 已移入模块末尾的折叠区：平文呈现，不再用红边框 */
+  .notice{margin:0 0 10px;padding:0;border:none;background:transparent;
+    font-size:13px;line-height:1.7}
   .legend{display:flex;flex-wrap:wrap;gap:14px;align-items:center;
     font-size:13px;margin:2px 0 14px}
   .legend .chip{display:inline-flex;align-items:center;gap:6px}
   /* 立场轴注：紧贴图例下方、年轮图上方，让看图的人眼前就有定义
      （命题原文逐字取自本题命题句，不另改写） */
-  .axis-note{font-size:13px;line-height:1.6;color:#2a342f;margin:-6px 0 12px;
-    padding:5px 10px;background:#eee1c9;border:1px solid var(--line);
-    border-left:3px solid var(--seal);border-radius:2px}
+  .axis-note{font-size:13px;line-height:1.6;color:#2a342f;margin:-4px 0 12px;padding:0}
   .axis-note .ax-k{font-weight:700;color:var(--sup)}
   .axis-note .ax-o{font-weight:700;color:var(--opp)}
   .swatch{width:14px;height:14px;border-radius:2px;display:inline-block;
@@ -61,8 +76,8 @@
   .year-label{font-family:var(--serif);font-size:12.5px;font-weight:700;fill:#1a2421;cursor:pointer}
   .year-label:hover{fill:var(--seal)}
   .leader{stroke:#857f74;stroke-width:1.1;opacity:.95}
-  .leader-dot{fill:var(--seal);stroke:#f4e6cd;stroke-width:1.2;pointer-events:none}
-  .arc{cursor:pointer;stroke:#f4e6cd;stroke-width:1.2}
+  .leader-dot{fill:var(--seal);stroke:var(--paper);stroke-width:1.2;pointer-events:none}
+  .arc{cursor:pointer;stroke:rgba(26,36,33,.30);stroke-width:1.1}
   .arc:hover{filter:brightness(1.07)}
   .arc.selected{stroke:#1a2421;stroke-width:2.2}
   .gem-dot{cursor:pointer}
@@ -72,36 +87,36 @@
   #card{min-width:0;background:var(--panel);
     background-image:var(--grain);
     border:1px solid var(--line2);border-radius:4px;padding:20px 20px 16px;
-    box-shadow:0 2px 10px rgba(26,36,33,.10),inset 0 0 0 3px rgba(245,238,226,.55);
+    box-shadow:0 2px 8px rgba(26,36,33,.08);
     position:sticky;top:16px;max-height:86vh;overflow:auto}
   #card h2{font-family:var(--serif);font-size:17px;margin:0 0 8px;line-height:1.45;letter-spacing:.02em}
   #card .meta{color:var(--muted);font-size:12.5px;line-height:1.7;margin-bottom:8px}
   #card .excerpt{font-size:13.5px;line-height:1.75;margin:8px 0}
   .badge{display:inline-block;padding:1px 8px;border-radius:3px;font-size:11.5px;
-    margin-right:6px;border:1px solid var(--line2);background:#eee1c9}
-  .badge.gem{background:#f7eedc;border-color:#a99f8d}
+    margin-right:6px;border:1px solid var(--line2);background:var(--tint)}
+  .badge.gem{background:var(--cream);border-color:var(--line)}
   .badge.stance{color:#fff;border:none}
   #card a{color:#2e6e8e}
   #card a.src-link{display:inline-block;margin-top:4px;padding:7px 14px;
-    border:1px solid #1772e6;border-radius:6px;color:#1772e6;
-    font-size:13.5px;text-decoration:none;background:#f4f9ff}
-  #card a.src-link:hover{background:#e7f1fe}
+    border:1px solid #8ca3b8;border-radius:6px;color:#46617c;
+    font-size:13.5px;text-decoration:none;background:transparent}
+  #card a.src-link:hover{background:#eff4f8}
   .ans-item{border-top:1px solid var(--line);padding:9px 2px;cursor:pointer}
-  .ans-item:hover{background:#eee1c9}
+  .ans-item:hover{background:var(--tint)}
   .ans-item .a-meta{font-size:12px;color:var(--muted)}
   .ans-item .a-ex{font-size:12.5px;line-height:1.6;color:#2a342f;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .bar-row{display:flex;align-items:center;gap:8px;font-size:12.5px;margin:4px 0}
-  .bar-track{flex:1;height:9px;background:#eee1c9;border-radius:99px;overflow:hidden;
+  .bar-track{flex:1;height:9px;background:var(--tint);border-radius:99px;overflow:hidden;
     box-shadow:inset 0 1px 2px rgba(26,36,33,.18)}
   .bar-fill{height:100%}
   table{border-collapse:collapse;margin:26px 0 8px;font-size:13px;width:100%}
   th,td{border:1px solid var(--line);padding:7px 10px;text-align:right}
-  th{background:#eee1c9;font-family:var(--serif);letter-spacing:.04em;
+  th{background:var(--tint);font-family:var(--serif);letter-spacing:.04em;
     border-bottom:2px solid var(--line2);text-align:right}
   th:first-child,td:first-child{text-align:left}
   tbody tr:nth-child(even) td{background:rgba(190,160,95,.06)}
-  tbody tr:last-child td{border-top:3px double var(--line2);background:#eee1c9}
+  tbody tr:last-child td{border-top:3px double var(--line2);background:var(--tint)}
   .strip-box{margin-top:30px;position:relative}
   .strip-box::after{content:"年轮\A档案";white-space:pre;text-align:center;
     position:absolute;right:6px;top:0;width:38px;height:38px;
@@ -117,27 +132,28 @@
   .table-scroll table{min-width:560px}
   /* ---------- 知乎问题页模拟外框（功能概念演示） ---------- */
   h1 .brand-sub{font-size:15px;color:#5e6259;font-weight:400;letter-spacing:.04em}
-  .qframe{margin-top:18px;background:#fff;border:1px solid #dfe3e8;border-radius:12px;
-    overflow:hidden;box-shadow:0 2px 14px rgba(27,42,71,.07);
+  .qframe{margin-top:14px;background:#fff;border:1px solid #d8dde2;border-radius:10px;
+    overflow:hidden;box-shadow:0 1px 8px rgba(27,42,71,.05);
     font-family:"PingFang SC","Microsoft YaHei",sans-serif}
   .qf-topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
-    background:#f6f8fa;border-bottom:1px solid #e5e9ef;padding:8px 18px;
-    font-size:12.5px;color:#5b6572}
-  .qf-topbar .qf-brand{font-weight:700;color:#1772e6;font-size:13.5px}
+    background:#f6f8fa;border-bottom:1px solid #e5e9ef;padding:5px 16px;
+    font-size:12px;color:#5b6572}
+  .qf-topbar .qf-brand{font-weight:700;color:#6e8cae;font-size:13px}
   .qf-topbar .qf-concept{color:#8a94a3}
   .qf-body{padding:20px 22px 8px}
-  .qf-title{font-size:22px;line-height:1.4;margin:0 0 6px;color:#1a1a1a;font-weight:600}
+  .qf-title{font-family:var(--serif);font-size:22px;line-height:1.4;margin:0 0 6px;color:#1a1a1a;font-weight:700}
   .qf-meta{font-size:13px;color:#8590a6;margin:0 0 12px}
-  .qf-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 18px}
-  .qf-btn{border-radius:6px;padding:7px 18px;font-size:14px;line-height:1.4;
-    border:1px solid #1772e6;background:#1772e6;color:#fff;cursor:default}
-  .qf-btn.ghost{background:#fff;color:#1772e6}
+  .qf-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+  /* 宿主按钮一律降噪为线框弱化态，不与纸面模块争注意力 */
+  .qf-btn{border-radius:6px;padding:6px 16px;font-size:13.5px;line-height:1.4;
+    border:1px solid #9fb3c8;background:#f2f6fa;color:#46617c;cursor:default}
+  .qf-btn.ghost{background:#fff;color:#5b6572;border-color:#c7d0da}
   .qf-btn.plain{background:#fff;color:#5b6572;border-color:#d3d9e0}
   .qf-actions .qf-note{font-size:12px;color:#66707c}
-  .qf-module{position:relative;border:1px solid #a99f8d;background:#f4e6cd;
+  .qf-module{position:relative;border:1px solid var(--line);background:var(--paper);
     background-image:var(--grain);border-radius:4px;
     padding:20px 22px 22px 28px;margin:0 0 20px;
-    box-shadow:inset 0 0 0 3px rgba(245,238,226,.5),0 1px 4px rgba(26,36,33,.08)}
+    box-shadow:0 1px 4px rgba(26,36,33,.07)}
   /* 左侧装订线：档案卷宗的缝线感（落在内边距空隙，不压内容） */
   .qf-module::before{content:"";position:absolute;left:10px;top:16px;bottom:16px;
     border-left:1px dashed rgba(26,36,33,.35);pointer-events:none}
@@ -146,23 +162,39 @@
   .qf-module-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
     font-family:var(--serif);font-size:17px;font-weight:700;color:#1a2421;
     letter-spacing:.03em;margin:0 0 10px}
-  .qf-badge{font-size:11.5px;font-weight:400;color:#3a443e;background:#f7eedc;
-    border:1px solid #a99f8d;border-radius:3px;padding:1px 9px;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+  .qf-badge{font-size:11.5px;font-weight:400;color:#3a443e;background:var(--cream);
+    border:1px solid var(--line);border-radius:3px;padding:1px 9px;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
   #q-archno{margin-left:auto;font-family:"SF Mono","Cascadia Mono",Consolas,monospace;
     font-size:11.5px;font-weight:400;letter-spacing:.14em;color:#3a443e}
   #q-archfoot{margin-top:18px;padding:10px 0 0;border-top:1px dashed var(--line2);
     text-align:right;font-size:12px;letter-spacing:.12em;color:#3a443e}
   .qf-module .notice{margin:10px 0 14px}
-  .qf-prop{font-size:13.5px;line-height:1.65;margin:0 0 6px;color:#2a342f}
+  .qf-prop{font-size:13.5px;line-height:1.65;margin:0 0 8px;color:#2a342f}
+  /* 本题故事线：题面主线句，数据实算、逐句核过（见构建记录） */
+  .q-story{display:flex;gap:10px;align-items:baseline;margin:0 0 6px;
+    font-family:var(--serif);font-size:16.5px;line-height:1.65;color:var(--ink)}
+  .q-story .qs-tag{flex:0 0 auto;font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--panel);
+    background:#2a342f;padding:2px 7px 2px 9px;border-radius:2px;transform:translateY(-1px)}
+  /* 档案说明/口径折叠区：诚实标注全部收纳于此，只折叠不删除 */
+  .arch-fold{margin-top:22px;border-top:1px solid var(--line);padding-top:10px}
+  .arch-fold summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;
+    font-size:12.5px;letter-spacing:.14em;color:var(--muted)}
+  .arch-fold summary::-webkit-details-marker{display:none}
+  .arch-fold summary::before{content:"▸";color:#5e6259;font-size:13px}
+  .arch-fold[open ] summary::before{content:"▾"}
+  .arch-fold .fold-body{margin-top:10px}
+  .arch-fold .fold-body .sub{color:#2a342f;font-size:13px;line-height:1.7;margin:0 0 10px}
+  .fold-caliber{font-size:13px;line-height:1.7;margin:0;color:#2a342f}
   /* ---------- 旗舰事件主线（仅带 events 字段的题渲染） ---------- */
   .event-box{margin:16px 0 6px;border-top:3px double var(--line2);padding-top:14px}
   .event-box .ev-intro{font-size:13.5px;line-height:1.65;margin:0 0 12px;color:#2a342f}
   /* 导览起点入口：档案签条式，朱砂「导」字方块 + 虚线框 */
   .ev-guide{display:flex;align-items:center;gap:10px;width:100%;text-align:left;
-    background:#f4e6cd;border:1px dashed #857f74;border-radius:3px;
-    padding:9px 12px;margin:0 0 16px;cursor:pointer;color:var(--ink);
+    background:transparent;border:none;border-top:1px solid var(--line);border-radius:0;
+    padding:10px 2px 2px;margin:0 0 16px;cursor:pointer;color:var(--ink);
     font-family:inherit;font-size:13px;line-height:1.5}
-  .ev-guide:hover{background:#eee1c9;border-color:#857f74}
+  .ev-guide:hover{background:rgba(26,36,33,.035)}
   .ev-guide .ev-guide-seal{flex:0 0 auto;width:26px;height:26px;border-radius:3px;
     background:var(--seal);color:#f5eee2;font-family:var(--serif);font-size:14px;
     display:flex;align-items:center;justify-content:center}
@@ -180,7 +212,7 @@
     font-size:10.5px;letter-spacing:.1em;color:var(--seal);
     border:1px solid rgba(166,44,36,.65);border-radius:2px;padding:0 4px;line-height:1.5}
   .event-node .ev-year{display:inline-block;font-family:var(--serif);font-size:15px;
-    font-weight:700;color:#1a2421;border:1px solid var(--line2);background:#eee1c9;
+    font-weight:700;color:#1a2421;border:1px solid var(--line2);background:var(--tint);
     padding:0 7px;border-radius:2px;letter-spacing:.03em}
   .event-node .ev-title{font-size:13px;font-weight:700;color:#2a342f;margin:4px 0 2px}
   .event-node .ev-text{font-size:12px;line-height:1.55;color:#5e6259;margin:0}
@@ -192,15 +224,14 @@
   .qf-ans{padding:9px 2px;border-top:1px solid #f0f2f5}
   .qf-ans-meta{font-size:12.5px;color:#5f6a76;margin-bottom:2px}
   .qf-ans-ex{font-size:13.5px;line-height:1.65;color:#333}
-  .bias{margin-top:28px;padding:16px 18px;border:1px solid var(--line2);
-    border-top:3px double var(--line2);
-    background:var(--panel);background-image:var(--grain);border-radius:4px;
-    font-size:13px;line-height:1.75}
+  .bias{margin-top:26px;padding:14px 2px 0;border:none;
+    border-top:3px double #aeb6bd;
+    font-size:13px;line-height:1.75;color:#2a342f}
   .bias h3{font-family:var(--serif);font-size:16px;margin:0 0 6px;letter-spacing:.03em}
   .bias ul{margin:6px 0 2px;padding-left:20px}
   /* 页脚与数据边界小字：字色加深到 #666 一档以下、字号 ≥12px（视觉必修 4） */
-  footer{color:#3a443e;font-size:12.5px;line-height:1.7;margin-top:16px;
-    border-top:3px double var(--line2);padding-top:12px}
+  footer{color:#45505a;font-size:12.5px;line-height:1.7;margin-top:16px;
+    border-top:3px double #aeb6bd;padding-top:12px}
   .table-fold-hint{display:none;color:#3a443e;font-size:12px;margin:10px 0 0}
   @media (max-width:900px){
     /* 中窄档先转单列：说明卡移到年轮下方，两者不再同行挤压（视觉必修 1） */
@@ -209,7 +240,7 @@
   }
   @media (max-width:760px){
     .wrap{padding:18px 12px 36px}
-    h1{font-size:21px;background-size:200px 200px} h1 .qname{font-size:16px}
+    h1{font-size:21px} h1 .qname{font-size:16px}
     h1 .brand-sub{display:block;font-size:13px;margin-top:2px}
     th,td{padding:5px 6px;font-size:12px}
     /* 窄屏账簿表只留年份 / 回答数 / 支持 / 反对，其余列折叠并给提示（视觉必修 3）；
@@ -233,10 +264,9 @@
 <div id="libfail" style="display:none;margin:0;padding:12px 16px;background:#fdecea;border-bottom:2px solid #c0392b;color:#7b241c;font-size:14px;line-height:1.6">⚠ 图表库（D3）未能加载，年轮图无法绘制。请检查网络后刷新页面；若反复出现，请把本提示截图反馈给开发者。</div>
 
 <div class="wrap">
-  <h1>年轮 <span class="brand-sub">知乎问题时光机 · 功能概念验证</span></h1>
-  <p class="sub">这是给知乎问题页设计的一个模块概念：打开一个老问题，回到它的每一年，看那一年的人怎么答。
-  从哪进：问题页顶部、回答列表之前（下方外框就是演示）。第一下点哪：任意一圈的弧段，或圈上的金色光点。
-  能看到什么：那一年的回答与立场分布，以及写得好却没被赞数看见的回答。先在下面选一道题：</p>
+  <div class="arch-head"><span>ARCHIVE NO.09 — 9 题 · 818 份回答样本 · 约 4000 条立场标注</span><span>知乎 S3 · 年轮档案</span></div>
+  <h1>年轮 <span class="brand-sub">知乎问题时光机 · 功能概念验证</span><span class="h1-seal">年<br>轮</span></h1>
+  <p class="sub">给知乎问题页设计的模块概念：打开一个老问题，回到它的每一年，看那一年的人怎么答。下方外框即演示——先选一道题，点任意一圈的弧段或金色光点开始。</p>
   <div class="qtabs" id="qtabs" role="tablist" aria-label="选择问题"></div>
 
   <section class="qframe" aria-label="知乎问题页外框（功能概念演示）">
@@ -258,8 +288,7 @@
         <div class="qf-module-head">时光机 · 按首发年份回看这个问题的回答
           <span class="qf-badge">概念模块</span><span id="q-archno"></span></div>
         <p class="qf-prop" id="q-prop"></p>
-        <p class="sub" id="q-sub"></p>
-        <div class="notice" id="q-notice"></div>
+        <p class="q-story" id="q-story"></p>
         <div id="event-box"></div>
         <div class="legend" id="legend"></div>
         <p class="axis-note" id="axis-note"></p>
@@ -274,6 +303,14 @@
           <p class="hint">每一个点是一条回答：横轴 = 首发时间，纵轴 = 立场，颜色 = 立场，金圈 = 沧海遗珠。把鼠标停在点上看日期与分数，点任意点看它的回答卡片。</p>
           <svg id="strip" viewBox="0 0 1080 264" role="img" aria-label="时间轴带状图：全部回答按首发时间与立场分布"></svg>
         </div>
+        <details class="arch-fold" id="arch-fold">
+          <summary>档案说明 · 数据口径（怎么读 / 演示数据 / 打标与抽检）</summary>
+          <div class="fold-body">
+            <p class="sub" id="q-sub"></p>
+            <div class="notice" id="q-notice"></div>
+            <p class="fold-caliber">打标与抽检口径：立场与质量分由 LLM 按《打标手册》v2 逐条标注；自审一致率 86.3%（51 条样本复核），另有四道题的独立抽查一致率 90.0%（36/40）。已知系统偏差是「中立通胀」——拿不准时倾向标中立；抽检中未见方向性误判（把支持标成反对或反之）。抽检由 Muse 执行、非人工抽检，完整口径见页脚与 README「诚实标注」节。</p>
+          </div>
+        </details>
         <div id="q-archfoot"></div>
       </div>
 
@@ -312,9 +349,25 @@ const PROPS = {
   "321061328": "本题命题：「现行驾照考试不合理」——图中的「支持」即认为不合理（说太简单、学不到东西，与说太难、脱离实际，都指向不合理）。",
   "344921744": "本题命题：「张伟丽能打败普通男性」——图中的「支持」即认为她能（哪怕只到某个级别）。",
 };
-/* 立场配色收进纸墨色系（视觉必修 5）：支持=淡朱、反对=灰墨、中立=赭、无关=纸灰，
-   整体降饱和；朱砂纯色（#a63d2a）只留给事件菱形与印章 */
-const COLORS = {"支持":"#bf6a4a","反对":"#5d6a72","中立":"#a08b57","无关":"#d9d2bf"};
+/* 每题故事线：从 app-data.json 逐年立场分布实算后逐句核定（2026-12-07，
+   数字依据见构建记录/回报）。铁律：只写有效年份（n≥8）支持的走向，
+   低样本年份不进比例叙事；平的题就写未动；不作因果归因、不写「舆论反转」。 */
+const STORY = {
+  "304688527": "支持合法化始终是少数——2022 年探底（支持率 6.7%）后逐年长大，2024 年升至 31.2%；反对始终过半，多数有效年份在 55% 上下。",
+  "19895774": "这道题最大的立场是「不表态」：2020–2023 年中立占五成到近八成，认定彭宇撞人的最高只有 11.1%；到 2024 年，中立降至三成，认定与不认定首次各占三成。",
+  "25084350": "立场几乎没有动过：支持保留死刑在每个有效年份都占八成以上（80.0%–100%），主张废除的在六个有效年份里合计只有 1 条。",
+  "27421571": "有效样本只有 2018 与 2022 两年：唱跌从 30.8% 升到 45.8%，成为最大的一派；看涨始终最少（0% → 12.5%），中立则从 53.8% 降到 37.5%。",
+  "21476991": "这道题没有走向、只有拉锯：支持率在有效年份间于 25.0%–68.4% 大幅摆动，反对率于 15.8%–50.0% 此消彼长，2018 年反对一度反超——多年下来谁也没赢。",
+  "527899854": "「有她们的道理、可以理解」在 2024、2025 年占多数（63.0%、58.1%），2026 年样本里降到 25.0%；升起来的不是反对（三个有效年份都只有 1 条），而是中立（升至 62.5%）。",
+  "321061328": "认为现行驾照考试「不合理」的始终是多数，且逐年更齐：支持率 65.3%（2019）→ 77.8%（2023）→ 100%（2024）；认为合理的则从 18.4% 降到 0。",
+  "344921744": "认为张伟丽能打败普通男性的始终占压倒多数（有效年份 72.7%–91.7%），反对的回答八年里一条都没有——分歧只在「能打到什么级别」，不在能不能。",
+  "459392094": "认为躺平「不可取」的始终是极少数（最高 10.0%，最近两年为 0）；变化发生在支持与中立之间——支持在 30.0%–56.2% 间起伏，中立最近两年升到五成、六成，成为最大的一派。",
+};
+/* 立场配色（第二轮按 Neon 评审第 3 条）：色相保留、语义不向品牌色妥协，
+   但统一进「矿物质印刷色域」——降饱和、统一明度、带纸底暖调；
+   支持推向陶土赭，与朱红 #a62c24 拉开（朱红只给事件菱形与选中锚点）；
+   无关退成极浅纸面墨灰，给圆环留白 */
+const COLORS = {"支持":"#aa6c40","反对":"#5f6f75","中立":"#a38e59","无关":"#e6dfcb"};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 /* 摘要清洗：正文摘录里混着的 Markdown 图片/链接语法不许露原文（走查缺陷②）。
    图片一律替换为「[图片]」；链接保留链接文字、去掉地址；残缺的图片语法
@@ -428,23 +481,23 @@ function renderRings(){
 
   /* 圈体子组：整体一层极轻的投影，让年轮从纸面上微微浮起（标签/引线不进组，保持 crisp） */
   const ringsG = g.append("g")
-    .style("filter","drop-shadow(0 2px 2px rgba(80,58,18,.20))");
+    .style("filter","drop-shadow(0 2px 2px rgba(26,36,33,.16))");
   years.forEach((y,i) => {
     ringsG.append("circle").attr("r", rOut(i)).attr("fill","none")
-     .attr("stroke","#d9c9a3").attr("stroke-width",1);
+     .attr("stroke","rgba(26,36,33,.14)").attr("stroke-width",1);
   });
 
   const center = g.append("g").attr("text-anchor","middle");
   center.append("circle").attr("r", HOLE - 7).attr("fill","none")
-    .attr("stroke","#bfa87a").attr("stroke-width",1.4);
+    .attr("stroke","rgba(26,36,33,.45)").attr("stroke-width",1.4);
   center.append("circle").attr("r", HOLE - 13).attr("fill","none")
-    .attr("stroke","#d9c9a3").attr("stroke-width",1);
+    .attr("stroke","rgba(26,36,33,.18)").attr("stroke-width",1);
   center.append("text").attr("y",-16).style("font-size","32px")
     .style("font-family","var(--serif)").style("letter-spacing",".08em")
     .style("font-weight","700").style("fill","#1a2421").text("年轮");
-  center.append("text").attr("y",12).style("font-size","14px").style("fill","#7a7264")
+  center.append("text").attr("y",12).style("font-size","14px").style("fill","#6b7268")
     .text(`${DATA.total} 条回答`);
-  center.append("text").attr("y",34).style("font-size","14px").style("fill","#7a7264")
+  center.append("text").attr("y",34).style("font-size","14px").style("fill","#6b7268")
     .text(`${years[0].year} – ${years[years.length-1].year} · ${years.length} 圈`);
 
   const arcGen = d3.arc().padAngle(0.012).cornerRadius(1.5);
@@ -461,7 +514,7 @@ function renderRings(){
     ringsG.selectAll(`.arc-${i}`).data(segs).join("path")
       .attr("class",`arc arc-${i}`)
       .attr("d", d => arcGen.innerRadius(rIn(i)).outerRadius(rOut(i))(d))
-      .attr("fill", d => isLowN(y) ? "#d8d2c0" : COLORS[d.stance])
+      .attr("fill", d => isLowN(y) ? "#dcd4be" : COLORS[d.stance])
       .on("mousemove", (ev,d) => showTip(
         `<strong>${d.year} 年 · ${d.stance}</strong><br>${d.count} 条 · 占当年 ${(d.share*100).toFixed(1)}%` +
         (isLowN(y) ? `<br>本年样本不足（n=${y.count} &lt; ${LOW_N}），圈已置灰，占比不作结论` : ""), ev))
@@ -472,7 +525,7 @@ function renderRings(){
   /* 圈沿描线：压在弧段之上，像切开的木纹圈界（不拦点击） */
   years.forEach((y,i) => {
     ringsG.append("circle").attr("r", rOut(i)).attr("fill","none")
-      .attr("stroke","rgba(84,60,20,.16)").attr("stroke-width",1)
+      .attr("stroke","rgba(26,36,33,.16)").attr("stroke-width",1)
       .style("pointer-events","none");
   });
 
@@ -537,7 +590,7 @@ function renderRings(){
     /* 菱形放大：半宽 9（8–10 档）、朱砂纯色 + 纸色描边 2（视觉必修 5） */
     mk.append("rect").attr("x",-9).attr("y",-9).attr("width",18).attr("height",18)
       .attr("transform","rotate(45)").attr("fill","#a62c24")
-      .attr("stroke","#f4e6cd").attr("stroke-width",2);
+      .attr("stroke","#f6eedc").attr("stroke-width",2);
     mk.append("rect").attr("x",-15).attr("y",-15).attr("width",30).attr("height",30)
       .attr("fill","#000").attr("fill-opacity",0);
     mk.on("mousemove", e2 => showTip(
@@ -609,12 +662,12 @@ function renderStrip(){
   const axis = d3.axisTop(x).tickValues(tickVals).tickFormat(d3.timeFormat("%Y"));
   svg.append("g").attr("transform", `translate(0,${MT-6})`).call(axis)
     .selectAll("text").style("font-size", axisFont + "px").style("fill","#3a443e");
-  svg.selectAll(".domain,.tick line").attr("stroke","#a99f8d");
+  svg.selectAll(".domain,.tick line").attr("stroke","#b5a98e");
 
   STANCES.forEach((s, li) => {
     const yTop = MT + li*laneH;
     svg.append("line").attr("x1",ML).attr("x2",SW-MR)
-      .attr("y1",yTop).attr("y2",yTop).attr("stroke","#dacdab");
+      .attr("y1",yTop).attr("y2",yTop).attr("stroke","#dcd2b2");
     svg.append("text").attr("x",ML-8).attr("y",yTop + laneH/2)
       .attr("text-anchor","end").attr("dominant-baseline","middle")
       .style("font-size", laneFont + "px").style("font-weight","700").style("fill",COLORS[s])
@@ -622,7 +675,7 @@ function renderStrip(){
   });
   svg.append("line").attr("x1",ML).attr("x2",SW-MR)
     .attr("y1",MT + STANCES.length*laneH).attr("y2",MT + STANCES.length*laneH)
-    .attr("stroke","#dacdab");
+    .attr("stroke","#dcd2b2");
 
   /* 同年同立场内按序号错开纵向位置，避免完全重叠 */
   const seen = new Map();
@@ -684,6 +737,10 @@ function render(qi){
     `知乎问题 ${DATA.question_id} · 本页按首发年份回看其中 ${DATA.total} 条回答 · ${years[0].year} – ${years[years.length-1].year}`);
   const prop = DATA.proposition || PROPS[DATA.question_id] || "";
   d3.select("#q-prop").text(prop).style("display", prop ? "" : "none");
+  const story = STORY[DATA.question_id] || "";
+  d3.select("#q-story")
+    .html(story ? `<span class="qs-tag">主线</span><span>${esc(story)}</span>` : "")
+    .style("display", story ? "" : "none");
   /* 立场轴注：命题原文逐字取命题句中「」内的原句，不另改写 */
   const propCore = (prop.match(/「([^」]+)」/) || [])[1] || "";
   d3.select("#axis-note")
@@ -712,7 +769,7 @@ function render(qi){
   legend.append("span").attr("class","chip")
     .style("color","#7a7264").text(`内圈 → 外圈 = ${years[0].year} → ${years[years.length-1].year}`);
   legend.append("span").attr("class","chip")
-    .html(`<span class="swatch" style="background:#d8d2c0"></span>样本不足（n &lt; ${LOW_N}，只计条数）`);
+    .html(`<span class="swatch" style="background:#dcd4be"></span>样本不足（n &lt; ${LOW_N}，只计条数）`);
 
   d3.select("#q-archno").text(`档号 ZQ-${DATA.question_id}`);
   d3.select("#q-archfoot").text(
@@ -753,7 +810,7 @@ function render(qi){
 const tabs = d3.select("#qtabs");
 APP.questions.forEach((q, i) => {
   tabs.append("button").attr("class","qtab").attr("role","tab")
-    .html(`${esc(q.question_title)}<span class="n">${q.total} 条</span>`)
+    .html(`<span class="idx">${String(i+1).padStart(2,"0")}</span>${esc(q.question_title)}<span class="n">${q.total} 条</span>`)
     .on("click", () => {
       history.replaceState(null, "", `#q=${i+1}`);
       render(i);
